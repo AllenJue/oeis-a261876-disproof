@@ -1,0 +1,25 @@
+name = "oeis_a261876_disproof"
+keywords = ["math", "lean4"]
+defaultTargets = ["Challenge", "Solution", "OeisA261876Reduction"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "OeisA261876Reduction"
+roots = ["OeisA261876Reduction"]

@@ -1,0 +1,55 @@
+yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of OEIS A261876 Conjecture (ii) at n = 822335"
+  description: >
+    Formal Lean 4 disproof of Zhi-Wei Sun's Conjecture (ii) from OEIS A261876
+    (OeisA261876.conjecture_3 in google-deepmind/formal-conjectures). Shows that for the
+    triple (18, 38, 18) and n = 822335, none of the ordered 4-square representations
+    822335 = x^2 + y^2 + z^2 + w^2 makes xy(18x^2 + 38y^2 + 18z^2) a perfect square.
+    The proof combines an algebraic and modular reduction (WLOG ordering, mod-8/9/7/11/19
+    sum-of-two-squares filters, and 21 quadratic-residue bitmask filters) with kernel-checked
+    evaluation via decide +kernel, using only standard Lean axioms (propext, Classical.choice,
+    Quot.sound) and zero sorry or native_decide.
+
+authors:
+  - "Allen Jue"
+
+license: "Apache-2.0"
+
+responsible_maintainers:
+  - "Allen Jue"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11E25"
+
+sources:
+  - title: "Refining Lagrange's four-square theorem"
+    relationship: "independently-proves"
+    url: "https://arxiv.org/abs/1604.06723"
+    authors:
+      - "Zhi-Wei Sun"
+  - title: "OEIS Sequence A261876"
+    relationship: "background"
+    url: "https://oeis.org/A261876"
+  - title: "google-deepmind/formal-conjectures: FormalConjectures/OEIS/261876.lean"
+    relationship: "formalizes"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OEIS/261876.lean"
+
+automation:
+  methods:
+    - method: "assisted"
+      notes: >
+        AI agents searched counterexamples in C across n <= 20,000,000, found n = 822335 for
+        (18, 38, 18), and authored the Lean 4 modular reduction and kernel check.
+
+review:
+  status: "self-assessed"
+  notes: >
+    Statement verified against FormalConjectures/OEIS/261876.lean; independent exhaustive C
+    enumeration checked all 496,920 ordered 4-square decompositions of 822335; Lean proof
+    built via GitHub Actions CI with #print axioms verifying standard axioms only.
